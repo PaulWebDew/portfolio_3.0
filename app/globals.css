@@ -201,6 +201,15 @@
     }
   }
 
+  @keyframes scale-pulse {
+    0%, 100% {
+      transform: scale(1.5);
+    }
+    50% {
+      transform: scale(1);
+    }
+  }
+
   .text-content {
     display: inline-block;
     position: relative;
@@ -216,5 +225,9 @@
 @layer utilities {
   .animate-gradient {
     animation: gradient 8s linear infinite;
+  }
+
+  .animate-scale-pulse {
+    animation: scale-pulse 2s ease-in-out infinite;
   }
 }

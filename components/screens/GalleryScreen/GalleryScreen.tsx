@@ -6,28 +6,44 @@ import { CaseModal } from '@/components/widgets/CaseModal/CaseModal';
 import { CasesData, ICase } from '@/lib/mok/gallery.config';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { easing } from 'maath';
-import { JSX, useRef, useState } from 'react';
+import { JSX, useEffect, useRef, useState } from 'react';
 
 interface GalleryScreenProps {
-  radius?: number;
-  frameWidth?: number;
-  frameHeight?: number;
-  imageScaleFactor?: number;
+  baseRadius?: number;
+  baseFrameWidth?: number;
+  baseFrameHeight?: number;
+  baseImageScaleFactor?: number;
   gapAngle?: number; // Gap angle in degrees between frames
   maxLat?: number; // Maximum latitude to avoid poles
   centralCols?: number; // Number of images in central rows
 }
 
 export default function GalleryScreen({
-  radius = 12,
-  frameWidth = 6,
-  frameHeight = 4,
-  imageScaleFactor = 0.9,
+  baseRadius = 12,
+  baseFrameWidth = 6,
+  baseFrameHeight = 4,
+  baseImageScaleFactor = 0.9,
   gapAngle = 6,
   maxLat = 80,
   centralCols,
 }: GalleryScreenProps) {
   const [selectedData, setSelectedData] = useState<ICase | null>(null);
+  const [radius, setRadius] = useState(baseRadius);
+  const [frameWidth, setFrameWidth] = useState(baseFrameWidth);
+  const [frameHeight, setFrameHeight] = useState(baseFrameHeight);
+  const [imageScaleFactor, setImageScaleFactor] = useState(baseImageScaleFactor);
+
+  useEffect(() => {
+    if (!window) return;
+    const width = window.innerWidth;
+    console.log(width);
+    if (width <= 768) {
+      setRadius(10);
+      setFrameWidth(4);
+      setFrameHeight(2.5);
+      setImageScaleFactor(0.8);
+    }
+  }, []);
 
   function Frame({
     position,
@@ -52,6 +68,7 @@ export default function GalleryScreen({
     useCursor(isHovered);
 
     useFrame((state, dt) => {
+      // @ts-ignore
       image.current.material.zoom = 1.2 + Math.sin(rnd * 10000 + state.clock.elapsedTime / 3) / 5;
       easing.damp3(
         image.current.scale,
@@ -63,6 +80,7 @@ export default function GalleryScreen({
         0.1,
         dt
       );
+      // @ts-ignore
       easing.dampC(frame.current.material.color, isHovered ? 'orange' : 'white', 0.1, dt);
       if (ref.current) {
         if (position[1] > 0) {

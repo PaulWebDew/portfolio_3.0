@@ -109,7 +109,7 @@ export default function HomeContent() {
                 ))}
               </div>
             </div>
-            <div className={cls.divider} />
+            {ind < technologiesData.length - 1 && <div className={cls.divider} />}
           </React.Fragment>
         ))}
       </div>

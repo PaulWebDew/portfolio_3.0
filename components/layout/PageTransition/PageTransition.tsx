@@ -19,7 +19,7 @@ export const PageTransition: FC<HTMLAttributes<HTMLDivElement>> = ({ children })
   const isTransitioning = useRef(false);
 
   const revealPage = () => {
-    gsap.set(blocksRef.current, { scaleX: 1, transformOrigin: 'right' });
+    gsap.set(blocksRef.current, { scaleX: 1.1, transformOrigin: 'right' });
 
     gsap.to(blocksRef.current, {
       scaleX: 0,
@@ -69,7 +69,7 @@ export const PageTransition: FC<HTMLAttributes<HTMLDivElement>> = ({ children })
       });
 
       tl.to(blocksRef.current, {
-        scaleX: 1,
+        scaleX: 1.1,
         duration: 0.4,
         stagger: 0.02,
         ease: 'power2.out',
@@ -123,7 +123,7 @@ export const PageTransition: FC<HTMLAttributes<HTMLDivElement>> = ({ children })
       <div ref={overlayRef} className={cls.transitionOverlay}></div>
       <div ref={logoOverlayRef} className={cls.logoOverlay}>
         <div className={cls.logoContainer}>
-          <PageLogo ref={logoRef} />
+          <PageLogo ref={logoRef} className="relative translate-x-1/8" />
         </div>
       </div>
       {children}

@@ -1,5 +1,6 @@
 'use client';
 
+import { CloseIcon } from '@/assets/svg';
 import GradientText from '@/components/GradientText';
 import { ICase } from '@/lib/mok/gallery.config';
 import { useGSAP } from '@gsap/react';
@@ -42,11 +43,16 @@ export const CaseModal: FC<ICaseModalProps> = ({ data, onClose, ...props }) => {
     >
       <div
         id="modal"
-        className="w-[80dvw] h-[80dvh] max-w-frame rounded-2xl border-primary border-2 opacity-0 scale-0 relative bg-linear-to-br from-background/90 to-primary/90"
+        className="w-[96dvw] overflow-y-auto pt-12 md:pt-4  md:w-[80dvw] h-[90dvh] md:h-[80dvh] max-w-frame rounded-2xl border-primary border-2 opacity-0 scale-0 relative bg-linear-to-br from-background/90 to-primary/90"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center p-12 gap-12 justify-around relative z-1">
-          <div className="rounded-[68px] overflow-hidden w-[1040px]  bg-red-50 transition-transform  border-2 border-primary/50 hover:border-primary shadow-lg">
+        <CloseIcon
+          role="button"
+          className="absolute z-3 top-4 right-4 w-6 md:w-8 h-auto text-white/50 cursor-pointer hover:w-9 hover:text-white/80 transition-all "
+          onClick={handleClose}
+        />
+        <div className="flex flex-col md:flex-row w-full items-center p-2 md:p-12 gap-4 md:gap-12 justify-center md:justify-around relative z-1">
+          <div className="rounded-[calc((11%+5rem)/3.5)] overflow-hidden w-[1040px] max-w-full  bg-red-50 transition-transform  border-2 border-primary/50 hover:border-primary shadow-lg">
             <video
               width="1040"
               height="650"
@@ -60,7 +66,7 @@ export const CaseModal: FC<ICaseModalProps> = ({ data, onClose, ...props }) => {
               Your browser does not support the video tag.
             </video>
           </div>
-          <div className="rounded-[45px] overflow-hidden w-[320px] bg-red-50 transition-transform  border-2 border-primary/50 hover:border-primary shadow-lg">
+          <div className="rounded-[calc((11%+5.5rem)/3)] overflow-hidden w-[320px] max-w-4/7 bg-red-50 transition-transform  border-2 border-primary/50 hover:border-primary shadow-lg">
             <video
               width="320"
               height="840"
@@ -75,7 +81,7 @@ export const CaseModal: FC<ICaseModalProps> = ({ data, onClose, ...props }) => {
             </video>
           </div>
         </div>
-        <div className="p-12 flex justify-center items-baseline gap-20">
+        <div className="p-4 md:p-12 flex flex-col md:flex-row justify-center items-center md:items-baseline gap-6 md:gap-20">
           <GradientText showBorder>
             <Link
               className="py-2 px-8 block text-xl font-semibold"
@@ -85,7 +91,9 @@ export const CaseModal: FC<ICaseModalProps> = ({ data, onClose, ...props }) => {
               Visit site
             </Link>
           </GradientText>
-          <p className="text-3xl max-w-1/2 font-semibold text-white">{data?.description}</p>
+          <p className="text-lg text-center md:text-start md:text-3xl max-w-full md:max-w-1/2 font-semibold text-white">
+            {data?.description}
+          </p>
         </div>
       </div>
     </div>

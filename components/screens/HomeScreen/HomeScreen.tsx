@@ -30,7 +30,9 @@ export const HomeScreen = () => {
   return (
     <>
       <div
-        className={'h-max min-h-dvh relative overflow-hidden bg-background my-0 mx-auto pb-16'}
+        className={
+          'h-max min-h-dvh relative overflow-hidden bg-background my-0 mx-auto pb-24 md:pb-16'
+        }
         onMouseMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
           const x = e.clientX - rect.left;

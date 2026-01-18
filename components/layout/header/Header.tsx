@@ -3,11 +3,12 @@ import Link from 'next/link';
 
 export const Header = () => {
   return (
-    <header className="fixed border border-primary/70 backdrop-blur-2xl rounded-2xl p-6 overflow-hidden top-2 text-white z-20 mx-auto  max-w-[min(90%,var(--contentWidth))] w-full left-1/2  -translate-x-1/2">
+    <header className="hidden md:block  fixed border border-primary/70 backdrop-blur-2xl rounded-2xl p-6 overflow-hidden top-2 text-white z-20 mx-auto  max-w-[min(90%,var(--contentWidth))] w-full left-1/2  -translate-x-1/2">
       <div className="relative z-1 w-full flex items-center justify-between">
         <LogoIcon className="w-40 h-8" />
         <div className="flex items-center justify-center gap-12 px-8">
           <Link href="/">Home</Link>
+          <Link href="/about">About me</Link>
           <Link href="/cases">Cases</Link>
         </div>
       </div>
