@@ -23,7 +23,7 @@ export default function MainTitle() {
         I&apos;m a Full-Stack & Mobile <br /> JavaScript Developer
       </h1>
       <GradientText animationSpeed={8} showBorder={false} className="w-max">
-        <h3 className={cls.subtitle}>3+ years of commercial experience,</h3>
+        <h3 className={cls.subtitle}>4+ years of commercial experience,</h3>
       </GradientText>
       <GradientText animationSpeed={8} showBorder={false} className="w-max">
         <h3 className={cls.subtitle}>focused on building scalable web </h3>

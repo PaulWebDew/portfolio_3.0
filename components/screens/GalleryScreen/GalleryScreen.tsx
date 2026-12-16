@@ -18,6 +18,35 @@ interface GalleryScreenProps {
   centralCols?: number; // Number of images in central rows
 }
 
+function mulberry32(seed: number) {
+  return () => {
+    let t = (seed += 0x6d2b79f5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffleWithSeed<T>(items: T[], seed: number): T[] {
+  const result = [...items];
+  const random = mulberry32(seed);
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function casesForRow(count: number, seed: number): ICase[] {
+  const row: ICase[] = [];
+  let shuffleSeed = seed;
+  while (row.length < count) {
+    row.push(...shuffleWithSeed(CasesData, shuffleSeed));
+    shuffleSeed += 1;
+  }
+  return row.slice(0, count);
+}
+
 export default function GalleryScreen({
   baseRadius = 12,
   baseFrameWidth = 6,
@@ -156,8 +185,6 @@ export default function GalleryScreen({
     const totalLat = numIntervals * latStepDeg;
     const latStart = -totalLat / 2;
 
-    const dataLength = CasesData.length;
-
     const frames: JSX.Element[] = [];
     let index = 0;
 
@@ -167,10 +194,10 @@ export default function GalleryScreen({
       const cosLat = Math.cos(latRad);
       const numColsRow = Math.max(1, Math.round(baseNumCols * cosLat));
       const lonStepRow = 360 / numColsRow;
+      const rowCases = casesForRow(numColsRow, row + 1);
 
       for (let col = 0; col < numColsRow; col++) {
-        const dataIndex = index % dataLength;
-        const item = CasesData[dataIndex];
+        const item = rowCases[col];
         const lon = col * lonStepRow;
         const lonRad = (lon * Math.PI) / 180;
         const x = radius * Math.cos(latRad) * Math.cos(lonRad);
