@@ -59,11 +59,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#ffffff" />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased relative`}>
-        <PageTransition>
-          <Header />
-          {children}
-          <Footer />
-        </PageTransition>
+        {children}
       </body>
     </html>
   );

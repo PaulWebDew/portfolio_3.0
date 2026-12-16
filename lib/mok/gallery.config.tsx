@@ -5,6 +5,7 @@ export interface ICase {
   desktop?: string;
   mobile?: string;
   description?: string;
+  isFeatured?: boolean;
 }
 
 export const CasesData: ICase[] = [
@@ -25,6 +26,7 @@ export const CasesData: ICase[] = [
     mobile: '/videos/case2_mobile.mp4',
     description:
       'A platform that provides car import services from Korea and Japan, sourcing vehicles directly from local market listings.',
+    isFeatured: true,
   },
   {
     src: '/cases/case_3.webp',
@@ -50,6 +52,7 @@ export const CasesData: ICase[] = [
     mobile: '/videos/case5_mobile.mp4',
     description:
       'The platform facilitates the acquisition of ready-made offshore companies or the incorporation of new entities in reputable low-tax jurisdictions. It also provides offshore banking services as part of a comprehensive international corporate setup',
+    isFeatured: true,
   },
   {
     src: '/cases/case_6.webp',
@@ -74,5 +77,23 @@ export const CasesData: ICase[] = [
     desktop: '/videos/case8_desk.mp4',
     mobile: '/videos/case8_mobile.mp4',
     description: 'Editing, structuring, and methodological support for doctoral dissertations',
+  },
+  {
+    src: '/cases/case_9.webp',
+    title: 'AI photo/video generator',
+    href: 'https://ai.neirowriter.ru/sgenerirovat-izobrazhenie',
+    desktop: '/videos/case9_desk.mov',
+    mobile: '/videos/case9_mobile.mov',
+    description:
+      'An AI-powered service for interior selection and photo/video generation using APIs from various popular AI models.',
+  },
+  {
+    src: '/cases/case_10.png',
+    title: 'Flowers e-commerce',
+    href: 'https://butikcvetov.by/',
+    desktop: '/videos/case9_desk.mov',
+    mobile: '/videos/case9_mobile.mov',
+    description: 'Florist with delivery and retail services(admin panel, dashboard, telegram bot)',
+    isFeatured: true,
   },
 ];

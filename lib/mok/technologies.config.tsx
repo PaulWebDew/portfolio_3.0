@@ -18,12 +18,14 @@ import {
   PrismaIcon,
   WebRtcIcon,
 } from '@/assets/svg';
+import { CodeXml, GitGraphIcon, MonitorSmartphoneIcon, Server } from 'lucide-react';
 
-const iconClass = 'text-cyan-400/80 w-4 h-4';
+const iconClass = 'text-cyan-400/80 w-4 h-4 shrink-0';
 
 export const technologiesData = [
   {
-    title: 'Core Technologies',
+    title: 'Backend',
+    icon: <Server className={iconClass} />,
     items: [
       { icon: <NestJsIcon className={iconClass} />, label: 'NestJs' },
       { label: 'Express' },
@@ -31,10 +33,14 @@ export const technologiesData = [
       { icon: <MongoIcon className={iconClass} />, label: 'Mongoose + MongoDB' },
       { icon: <SocketIcon className={iconClass} />, label: 'Socket.IO' },
       { icon: <WebRtcIcon className={iconClass} />, label: 'WebRTC' },
+      { icon: <WebRtcIcon className={iconClass} />, label: 'Redis' },
+      { icon: <WebRtcIcon className={iconClass} />, label: 'Workers(BullMQ)' },
+      { icon: <WebRtcIcon className={iconClass} />, label: 'Mercure' },
     ],
   },
   {
     title: 'Frontend & Mobile',
+    icon: <CodeXml className={iconClass} />,
     items: [
       { icon: <NextJsIcon className={'text-cyan-400/80 w-4 h-4'} />, label: 'NextJS' },
       { icon: <ReactIcon className={'text-cyan-400/80 w-4 h-4'} />, label: 'ReactJs' },
@@ -43,13 +49,14 @@ export const technologiesData = [
       { label: 'Expo' },
       { icon: <TailwindIcon className={'text-cyan-400/80 w-4 h-4'} />, label: 'Tailwind CSS' },
       { label: 'Zustand/TanstackStore' },
-      { label: 'Redux/TanstackQuery(RTKQuery)' },
+      { label: 'Redux/TanstackQuery' },
       { label: 'NextAuth(AuthJs)/Auth0' },
       { label: 'React-Hook-forms' },
     ],
   },
   {
     title: 'UI & Design Systems',
+    icon: <MonitorSmartphoneIcon className={iconClass} />,
     items: [
       { icon: <MuiIcon className={'text-cyan-400/80 w-4 h-4'} />, label: 'Material UI' },
       { icon: <AntdIcon className={'text-cyan-400/80 w-4 h-4'} />, label: 'Ant Design' },
@@ -62,6 +69,7 @@ export const technologiesData = [
   },
   {
     title: 'DevOps & Tools',
+    icon: <GitGraphIcon className={iconClass} />,
     items: [
       { icon: <DockerIcon className={'text-cyan-400/80 w-4 h-4'} />, label: 'Docker' },
       { icon: <NginxIcon className={'text-cyan-400/80 w-4 h-4'} />, label: 'Nginx' },

@@ -1,0 +1,68 @@
+:root {
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact; /* старые Chrome/Safari */
+    print-color-adjust: exact; /* стандарт: печатать цвета как есть */
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+/* ================================= */
+
+:root {
+  --bg: #1b283b;
+  --panel: #171a20;
+  --panel-2: #1d2129;
+  --line: #2a2f3a;
+  --text: #e9e7e1;
+  --muted: #9aa1ad;
+  --accent: #f0b23e;
+  --accent-ink: #17120a;
+  --teal: #63cfc0;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--bg);
+}
+body {
+  margin: 0;
+  color: var(--text);
+  font:
+    400 16px/1.65 'Golos Text',
+    system-ui,
+    sans-serif;
+  margin-inline: auto;
+  background-color: var(--bg);
+}
+
+.cv {
+  display: block;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+  max-width: 210mm;
+  max-height: 297mm;
+  overflow: hidden;
+  margin: 0 auto;
+  background: rgba(0, 5, 13, 1);
+  box-sizing: border-box;
+  background: linear-gradient(140deg, rgba(0, 5, 13, 1) 0%, rgba(3, 5, 12, 1) 99%);
+}
+.aside {
+}
+h1 {
+  color: red;
+}

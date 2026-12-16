@@ -1,6 +1,17 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -202,7 +213,8 @@
   }
 
   @keyframes scale-pulse {
-    0%, 100% {
+    0%,
+    100% {
       transform: scale(1.5);
     }
     50% {
